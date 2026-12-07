@@ -9,8 +9,8 @@ Mobile-first MERN Stack invoice & PDF bill generator matching the exact **Jojo E
 - **Authentication**: JWT login with editable business defaults and password management.
 
 ## Default Login Credentials
-- **Username**: `jojo` (or email `admin@jojoelectronic.com`)
-- **Password**: `Jojo@2026!`
+- **Username**: `admin` (or email `admin@jojoelectronic.com`)
+- **Password**: `admin123`
 
 > You can change your password anytime inside the **Settings** tab.
 

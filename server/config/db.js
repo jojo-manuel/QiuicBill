@@ -9,12 +9,14 @@ if (!cached) {
 
 async function seedDefaultUser() {
   if (cached.seeded) return;
-  const existing = await User.findOne({ username: 'jojo' });
+  const existing = await User.findOne({
+    $or: [{ username: 'admin' }, { email: 'admin@jojoelectronic.com' }],
+  });
   if (!existing) {
-    const defaultPassword = process.env.DEFAULT_ADMIN_PASSWORD || 'Jojo@2026!';
+    const defaultPassword = process.env.DEFAULT_ADMIN_PASSWORD || 'admin123';
     const passwordHash = await bcrypt.hash(defaultPassword, 10);
     await User.create({
-      username: 'jojo',
+      username: 'admin',
       email: 'admin@jojoelectronic.com',
       passwordHash,
       role: 'admin',
